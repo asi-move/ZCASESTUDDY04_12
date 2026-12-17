@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_ENHO" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <TOOL>BADI_IMPL</TOOL>
+   <SHORTTEXT>Enhanc. Impl. Datenübernahme</SHORTTEXT>
+   <SPOT_NAME>ZCS12_ES_IMPORT</SPOT_NAME>
+   <IMPL>
+    <ENH_BADI_IMPL_DATA>
+     <SPOT_NAME>ZCS12_ES_IMPORT</SPOT_NAME>
+     <BADI_NAME>ZCS12_BADI_IMPORT</BADI_NAME>
+     <IMPL_NAME>ZCS12_BADI_IMPL_DEF</IMPL_NAME>
+     <IMPL_CLASS>ZCL_CS12_IMPORT_BADI_DEF</IMPL_CLASS>
+     <ACTIVE>X</ACTIVE>
+     <LOCKED_IN_CUSTOMIZING>X</LOCKED_IN_CUSTOMIZING>
+    </ENH_BADI_IMPL_DATA>
+   </IMPL>
+  </asx:values>
+ </asx:abap>
+</abapGit>

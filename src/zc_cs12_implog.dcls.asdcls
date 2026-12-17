@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_CS12_IMPLOG'
+@MappingRole: true
+define role ZC_CS12_IMPLOG {
+  grant select on ZC_CS12_IMPLOG
+  where INHERITING CONDITIONS FROM ENTITY ZR_CS12_IMPLOG REPLACING { ROOT WITH _BaseEntity };
+}

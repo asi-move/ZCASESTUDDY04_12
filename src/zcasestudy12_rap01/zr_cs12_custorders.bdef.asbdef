@@ -1,0 +1,55 @@
+managed implementation in class ZBP_R_CS12_CUSTORDERS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS12_CUSTORDERS alias ZrCs12Custorders
+persistent table ZCS12_CUSTORDERS
+extensible
+draft table ZCS12_CSTRDERS_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Customerid,
+   Orderid;
+
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( readonly : update )
+   Customerid,
+   Orderid;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCS12_CUSTORDERS corresponding extensible
+  {
+    Customerid = CUSTOMERID;
+    Orderid = ORDERID;
+    OrderDate = ORDER_DATE;
+    OrderTotal = ORDER_TOTAL;
+    Discount = DISCOUNT;
+    Info = INFO;
+    Currency = CURRENCY;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

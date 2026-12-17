@@ -1,0 +1,78 @@
+managed implementation in class ZBP_R_CS12_CUSTOMERS unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CS12_CUSTOMERS alias ZrCs12Customers
+persistent table ZCS12_CUSTOMERS
+extensible
+draft table ZCS12_CSTOMERS_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+late numbering
+{
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   Customerid,
+   SalesVolumeTarget;
+//  field ( readonly : update )
+//   Customerid;
+//  field ( readonly ) Customerid;
+
+  create;
+  update;
+  delete;
+    validation validateEmail on save { create;update;field Email;}
+    determination determineCity on save {create; update; field Postcode;}
+    determination convertSalesVolume on save { create; update; field SalesVolume, Currency, SalesVolumeTarget, CurrencyTarget, ChangeRateDate; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+  validation validateEmail;
+  determination determineCity;
+  determination convertSalesVolume;
+  }
+
+
+  mapping for ZCS12_CUSTOMERS corresponding extensible
+  {
+    Customerid = CUSTOMERID;
+    Salutation = SALUTATION;
+    LastName = LAST_NAME;
+    FirstName = FIRST_NAME;
+    Company = COMPANY;
+    Street = STREET;
+    City = CITY;
+    Country = COUNTRY;
+    Postcode = POSTCODE;
+    AccLock = ACC_LOCK;
+    LastDate = LAST_DATE;
+    SalesVolume = SALES_VOLUME;
+    SalesVolumeTarget = SALES_VOLUME_TARGET;
+    ChangeRateDate = CHANGE_RATE_DATE;
+    Fax = FAX;
+    Phone = PHONE;
+    Email = EMAIL;
+    Url = URL;
+    Currency = CURRENCY;
+    CurrencyTarget = CURRENCY_TARGET;
+    Language = LANGUAGE;
+    Weblogin = WEBLOGIN;
+    Webpw = WEBPW;
+    Memo = MEMO;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}
